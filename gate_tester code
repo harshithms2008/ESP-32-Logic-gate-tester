@@ -1,0 +1,378 @@
+#include <Arduino.h>
+
+// this is for NOT gate pins.
+int notinputs[3]  = {13, 14, 26};     // declaring pins 
+// this is for nand gate pins.
+
+int nandA[4] = {13, 27};
+int nandB[4] = {12, 26};
+int nandY[4] = {14, 25};
+
+// this is for nor gate pins.
+
+int norA[4] = {14, 25};
+int norB[4] = {12, 26};
+int norY[4] = {13, 27};
+
+// this is for xor gate pins.
+
+int xorA[4] = {13, 27};
+int xorB[4] = {12, 26};
+int xorY[4] = {14, 25};
+
+// this is for xnor gate pins.
+
+int xnorA[4] = {13, 27};
+int xnorB[4] = {12, 26};
+int xnorY[4] = {14, 25};
+
+char choice;
+
+void setup()
+{
+  Serial.begin(9600);
+  
+  Serial.println("Press:");
+  Serial.println("n  -> Test NOT gates");       // to print the conditions
+  Serial.println("o  -> Test OR gates");
+  Serial.println("a  -> Test AND gates");
+  Serial.println("N  -> Test NAND gates");
+  Serial.println("O  -> Test NOR gates");
+  Serial.println("x  -> Test XOR gates");
+  Serial.println("X  -> Test XNOR gates");
+  Serial.println("--------------------");
+  // NOT gate pins
+  for (int i = 0; i < 3; i++)
+  {
+    pinMode(notinputs[i], OUTPUT);
+    pinMode(notoutputs[i], INPUT);
+  }
+
+  // OR AND NAND NOR XOR XNOR gate pins
+  for (int i = 0; i < 2; i++)
+  {
+    pinMode(orA[i], OUTPUT);               // decleaaring the input adn output pins
+    pinMode(orB[i], OUTPUT);
+    pinMode(orY[i], INPUT);
+
+    pinMode(andA[i], OUTPUT);
+    pinMode(andB[i], OUTPUT);
+    pinMode(andY[i], INPUT);
+
+    pinMode(nandA[i], OUTPUT);
+    pinMode(nandB[i], OUTPUT);
+    pinMode(nandY[i], INPUT);
+
+    pinMode(norA[i], OUTPUT);
+    pinMode(norB[i], OUTPUT);
+    pinMode(norY[i], INPUT);
+
+    pinMode(xorA[i], OUTPUT);
+    pinMode(xorB[i], OUTPUT);
+    pinMode(xorY[i], INPUT);
+
+    pinMode(xnorA[i], OUTPUT);
+    pinMode(xnorB[i], OUTPUT);
+    pinMode(xnorY[i], INPUT);
+
+  }
+
+
+}
+
+void loop()
+{
+  if (Serial.available() > 0)
+  {
+    choice = Serial.read();
+
+    // to test not gate                              
+    if (choice == 'n')            
+    {
+      Serial.println("Testing NOT Gates");
+
+      for (int i = 0; i < 3; i++)
+      {
+        int ok = 1;
+
+        digitalWrite(notinputs[i], LOW);
+        delay(10);
+        if (digitalRead(notoutputs[i]) != HIGH) ok = 0;
+
+        digitalWrite(notinputs[i], HIGH);
+        delay(10);
+        if (digitalRead(notoutputs[i]) != LOW) ok = 0;
+
+        Serial.print("NOT Gate ");
+        Serial.print(i + 1);
+        Serial.print(": ");
+
+        if (ok == 1)
+          Serial.println("WORKING");
+        else
+          Serial.println("FAILED");
+      }
+
+      Serial.println("--------------------");
+    }
+
+    // to test the or gate.
+
+    if (choice == 'o')
+    {
+      Serial.println("Testing OR Gates");
+
+      for (int i = 0; i < 2; i++)
+      {
+        int ok = 1;
+
+        digitalWrite(orA[i], LOW);
+        digitalWrite(orB[i], LOW);
+        delay(10);
+        if (digitalRead(orY[i]) != LOW) ok = 0;
+
+        digitalWrite(orA[i], LOW);
+        digitalWrite(orB[i], HIGH);
+        delay(10);
+        if (digitalRead(orY[i]) != HIGH) ok = 0;
+
+        digitalWrite(orA[i], HIGH);
+        digitalWrite(orB[i], LOW);
+        delay(10);
+        if (digitalRead(orY[i]) != HIGH) ok = 0;
+
+        digitalWrite(orA[i], HIGH);
+        digitalWrite(orB[i], HIGH);
+        delay(10);
+        if (digitalRead(orY[i]) != HIGH) ok = 0;
+
+        Serial.print("OR Gate ");
+        Serial.print(i + 1);
+        Serial.print(": ");
+
+        if (ok == 1)
+          Serial.println("WORKING");
+        else
+          Serial.println("FAILED");
+      }
+
+      Serial.println("--------------------");
+    }
+
+    // to test the and gate.
+
+
+    if (choice == 'a')
+    {
+      Serial.println("Testing AND Gates");
+
+      for (int i = 0; i < 2; i++)
+      {
+        int ok = 1;
+
+        digitalWrite(andA[i], LOW);
+        digitalWrite(andB[i], LOW);
+        delay(10);
+        if (digitalRead(andY[i]) != LOW) ok = 0;
+
+        digitalWrite(andA[i], LOW);
+        digitalWrite(andB[i], HIGH);
+        delay(10);
+        if (digitalRead(andY[i]) != LOW) ok = 0;
+
+        digitalWrite(andA[i], HIGH);
+        digitalWrite(andB[i], LOW);
+        delay(10);
+        if (digitalRead(andY[i]) != LOW) ok = 0;
+
+        digitalWrite(andA[i], HIGH);
+        digitalWrite(andB[i], HIGH);
+        delay(10);
+        if (digitalRead(andY[i]) != HIGH) ok = 0;
+
+        Serial.print("AND Gate ");
+        Serial.print(i + 1);
+        Serial.print(": ");
+
+        if (ok == 1)
+          Serial.println("WORKING");
+        else
+          Serial.println("FAILED");
+      }
+
+      Serial.println("--------------------");
+    }
+
+    // to test the nand gate.
+
+    if (choice == 'N')
+    {
+      Serial.println("Testing NAND Gates");
+
+      for (int i = 0; i < 2; i++)
+      {
+        int ok = 1;
+
+        digitalWrite(nandA[i], LOW);
+        digitalWrite(nandB[i], LOW);
+        delay(10);
+        if (digitalRead(nandY[i]) != HIGH) ok = 0;
+
+        digitalWrite(nandA[i], LOW);
+        digitalWrite(nandB[i], HIGH);
+        delay(10);
+        if (digitalRead(nandY[i]) != HIGH) ok = 0;
+
+        digitalWrite(nandA[i], HIGH);
+        digitalWrite(nandB[i], LOW);
+        delay(10);
+        if (digitalRead(nandY[i]) != HIGH) ok = 0;
+
+        digitalWrite(nandA[i], HIGH);
+        digitalWrite(nandB[i], HIGH);
+        delay(10);
+        if (digitalRead(nandY[i]) != LOW) ok = 0;
+
+        Serial.print("NAND Gate ");
+        Serial.print(i + 1);
+        Serial.print(": ");
+
+        if (ok == 1)
+          Serial.println("WORKING");
+        else
+          Serial.println("FAILED");
+      }
+
+      Serial.println("--------------------");
+    }
+    
+    // to test the nor gate.
+
+    if (choice == 'O')
+    {
+      Serial.println("Testing NOR Gates");
+
+      for (int i = 0; i < 2; i++)
+      {
+        int ok = 1;
+
+        digitalWrite(norA[i], LOW);
+        digitalWrite(norB[i], LOW);
+        delay(10);
+        if (digitalRead(norY[i]) != HIGH) ok = 0;
+
+        digitalWrite(norA[i], LOW);
+        digitalWrite(norB[i], HIGH);
+        delay(10);
+        if (digitalRead(norY[i]) != LOW) ok = 0;
+
+        digitalWrite(norA[i], HIGH);
+        digitalWrite(norB[i], LOW);
+        delay(10);
+        if (digitalRead(norY[i]) != LOW) ok = 0;
+
+        digitalWrite(norA[i], HIGH);
+        digitalWrite(norB[i], HIGH);
+        delay(10);
+        if (digitalRead(norY[i]) != LOW) ok = 0;
+
+        Serial.print("NOR Gate ");
+        Serial.print(i + 1);
+        Serial.print(": ");
+
+        if (ok == 1)
+          Serial.println("WORKING");
+        else
+          Serial.println("FAILED");
+      }
+
+      Serial.println("--------------------");
+    }
+
+    // to test the xor gate.
+
+    if (choice == 'x')
+    {
+      Serial.println("Testing XOR Gates");
+
+      for (int i = 0; i < 2; i++)
+      {
+        int ok = 1;
+
+        digitalWrite(xorA[i], LOW);
+        digitalWrite(xorB[i], LOW);
+        delay(10);
+        if (digitalRead(xorY[i]) != LOW) ok = 0;
+
+        digitalWrite(xorA[i], LOW);
+        digitalWrite(xorB[i], HIGH);
+        delay(10);
+        if (digitalRead(xorY[i]) != HIGH) ok = 0;
+
+        digitalWrite(xorA[i], HIGH);
+        digitalWrite(xorB[i], LOW);
+        delay(10);
+        if (digitalRead(xorY[i]) != HIGH) ok = 0;
+
+        digitalWrite(xorA[i], HIGH);
+        digitalWrite(xorB[i], HIGH);
+        delay(10);
+        if (digitalRead(xorY[i]) != LOW) ok = 0;
+
+        Serial.print("XOR Gate ");
+        Serial.print(i + 1);
+        Serial.print(": ");
+
+        if (ok == 1)
+          Serial.println("WORKING");
+        else
+          Serial.println("FAILED");
+      }
+
+      Serial.println("--------------------");
+    }
+
+    // to test the xnor gate.
+
+    if (choice == 'X')
+    {
+      Serial.println("Testing XNOR Gates");
+
+      for (int i = 0; i < 2; i++)
+      {
+        int ok = 1;
+
+        digitalWrite(xnorA[i], LOW);
+        digitalWrite(xnorB[i], LOW);
+        delay(10);
+        if (digitalRead(xnorY[i]) != HIGH) ok = 0;
+
+        digitalWrite(xnorA[i], LOW);
+        digitalWrite(xnorB[i], HIGH);
+        delay(10);
+        if (digitalRead(xnorY[i]) != LOW) ok = 0;
+
+        digitalWrite(xnorA[i], HIGH);
+        digitalWrite(xnorB[i], LOW);
+        delay(10);
+        if (digitalRead(xnorY[i]) != LOW) ok = 0;
+
+        digitalWrite(xnorA[i], HIGH);
+        digitalWrite(xnorB[i], HIGH);
+        delay(10);
+        if (digitalRead(xnorY[i]) != HIGH) ok = 0;
+
+        Serial.print("XNOR Gate ");
+        Serial.print(i + 1);
+        Serial.print(": ");
+
+        if (ok == 1)
+          Serial.println("WORKING");
+        else
+          Serial.println("FAILED");
+      }
+
+      Serial.println("--------------------");
+    }
+  }
+}
